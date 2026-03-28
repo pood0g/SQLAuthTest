@@ -5,6 +5,45 @@ Developed during my OSEP studies to assist in exploiting SQL servers in an Activ
 
 Still very crude, and might be a little rough around the edges.
 
+## Build
+
+From Linux install mono for dotnet 4.x compatibility from your package repo.
+
+E.g. from debian based distros.
+
+### Install mono binaries
+```
+sudo apt install mono-complete
+```
+
+### Install mono v4.8 reference assemblies (Optional)
+Remove `-sdk:4.8` from the build instructions if you are happy to use the default mono reference libraries.
+```
+# Install .NET 4.8 reference libraries.
+wget https://github.com/mono/reference-assemblies/archive/refs/tags/v4.8.zip -O /tmp/v4.8.zip
+unzip /tmp/v4.8.zip "reference-assemblies-4.8/v4.8/*" -d /tmp/v4.8
+sudo cp -r /tmp/v4.8/reference-assemblies-4.8/v4.8 /usr/lib/mono/
+```
+### Build SQLExec.dll (optional)
+SQLExec is the embedded CLR assembly stored as the const sqlExec starting on line 33. If you wish to alter this then you can embed a new file by replacing the existing hex encoded string. It is used for the `--clr-shell` option which may be useful in the event `xp_cmdshell` is disabled or heavily monitored.
+Build the .dll file
+```
+mcs -platform:x64 -target:library -platform:x64 -r:System.Data.dll -sdk:4.8 SQLExec.cs
+```
+Embed the .dll file into the source code of SQLAuthTest.exe by generating the lines with
+
+```
+python3 embed_file_string.py
+```
+Then replace the relevant lines in SQLAuthTest.cs
+
+### Build SQLAuthTest.exe
+```
+mcs -platform:x64 -r:System.Data.dll -r System.DirectoryServices.dll -sdk:4.8 SQLAuthTest.cs
+```
+
+Windows build instructions to come.
+
 ## Help 
 
 ```
