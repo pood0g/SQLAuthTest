@@ -39,7 +39,7 @@ Then replace the relevant lines in SQLAuthTest.cs
 
 ### Build SQLAuthTest.exe
 ```
-mcs -platform:x64 -r:System.Data.dll -r System.DirectoryServices.dll -sdk:4.8 SQLAuthTest.cs
+mcs -platform:x64 -r:System.Data.dll -r:System.DirectoryServices.dll -sdk:4.8 SQLAuthTest.cs
 ```
 
 Windows build instructions to come.
