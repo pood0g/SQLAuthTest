@@ -334,7 +334,8 @@ namespace SQLAuthTest
                                 }
                                 else
                                 {
-                                    Console.WriteLine(ex.Message);
+                                    Console.WriteLine("\t- Server: {0}, Error: {1}", serverLinks[i][0], ex.Message);
+                                    // Console.WriteLine(String.Format("\t{0}", ex.Message));
                                 }
                             }
                         }
